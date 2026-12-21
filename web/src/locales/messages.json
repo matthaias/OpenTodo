@@ -90,6 +90,9 @@
   "+ {n} more": [
     "web/src/app/routines/StepCard.tsx"
   ],
+  "+ · > · ? (first character in the command bar)": [
+    "web/src/lib/shortcuts.ts"
+  ],
   "+{hidden} more": [
     "web/src/app/calendar/MonthDensityCells.tsx",
     "web/src/app/calendar/MonthWeek.tsx"
@@ -106,6 +109,9 @@
   ],
   ", {n} repeating": [
     "web/src/app/TemplateDialogs.tsx"
+  ],
+  "- · 1. · # · [ ] · > · ``` · **x** (typed in the notes)": [
+    "web/src/lib/shortcuts.ts"
   ],
   "/data/backups": [
     "web/src/app/BackupsPanel.tsx"
@@ -2458,6 +2464,9 @@
   "Assigned to {name}, taking turns": [
     "web/src/app/AssigneePicker.tsx"
   ],
+  "Assigned, Completed, filters": [
+    "web/src/lib/shortcuts.ts"
+  ],
   "Assignee": [
     "web/src/app/AssigneePicker.tsx",
     "web/src/app/ParseChips.tsx",
@@ -2736,6 +2745,9 @@
   ],
   "Backing up…": [
     "web/src/app/BackupsPanel.tsx"
+  ],
+  "Backspace|key": [
+    "web/src/lib/keyNames.ts"
   ],
   "Backup created": [
     "web/src/app/auditFormat.ts"
@@ -4915,6 +4927,9 @@
   "Credited on the theme card.": [
     "web/src/app/themes/templateText.ts"
   ],
+  "Ctrl|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Current logo": [
     "web/src/app/BrandingPanel.tsx"
   ],
@@ -5521,6 +5536,9 @@
   "Deletes earlier (superseded) versions of your titles, descriptions and names from the server's history, including any plaintext from before encryption was on. Revision history for those fields is gone afterwards. Backups made before now, and copies of the database, may still contain plaintext: delete them if that matters to you.": [
     "web/src/app/EncryptionPanel.tsx"
   ],
+  "Delete|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Deleting…": [
     "web/src/app/encryptionShared.tsx"
   ],
@@ -5982,6 +6000,9 @@
   ],
   "Drafted by AI: check each step, then Save": [
     "web/src/app/routines/RoutineEditor.tsx"
+  ],
+  "Drag (touch: drag the row's grip, or press and hold the row, then move)": [
+    "web/src/lib/shortcuts.ts"
   ],
   "Drag <strong>Add to OpenTodo</strong> to your bookmarks bar, then click it on any page.": [
     "web/src/lib/settingsCopy.ts"
@@ -6558,6 +6579,9 @@
   "Ends": [
     "web/src/app/calendar/FramesDialog.tsx"
   ],
+  "End|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Energy": [
     "web/src/app/ParseChips.tsx",
     "web/src/app/TokenSuggest.tsx",
@@ -6683,6 +6707,9 @@
   "Enter your encryption passphrase to restore the key record.": [
     "web/src/lib/e2ee.ts"
   ],
+  "Enter|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Errands and shopping": [
     "web/src/lib/review.ts"
   ],
@@ -6698,6 +6725,9 @@
   ],
   "Errors, late tasks and delete.": [
     "web/src/app/themes/templateText.ts"
+  ],
+  "Esc|key": [
+    "web/src/lib/keyNames.ts"
   ],
   "Estimate": [
     "web/src/app/EstimateField.tsx",
@@ -8675,6 +8705,9 @@
   ],
   "Home|icon category": [
     "web/src/ui/icons/catalogue.ts"
+  ],
+  "Home|key": [
+    "web/src/lib/keyNames.ts"
   ],
   "Host": [
     "web/src/app/IssueEditor.tsx"
@@ -10957,6 +10990,9 @@
   ],
   "Menu for {name}": [
     "web/src/app/AppearanceSection.tsx"
+  ],
+  "Menu|key": [
+    "web/src/lib/keyNames.ts"
   ],
   "Merge": [
     "web/src/app/LabelsView.tsx"
@@ -14303,6 +14339,12 @@
   "Pace": [
     "web/src/app/goals/GoalPage.tsx"
   ],
+  "PageDown|key": [
+    "web/src/lib/keyNames.ts"
+  ],
+  "PageUp|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Paint chart": [
     "web/src/app/themes/ThemePreview.tsx"
   ],
@@ -14836,7 +14878,7 @@
   "Powered by {name}": [
     "web/src/app/locations/LocationEditor.tsx"
   ],
-  "Prefer modal editing? Vim keybindings can be enabled in Settings → General → Keyboard.": [
+  "Prefer modal editing? Vim keybindings can be enabled in Settings → Tasks → Keyboard.": [
     "web/src/app/ShortcutHelp.tsx"
   ],
   "Prefix": [
@@ -14859,6 +14901,9 @@
   ],
   "Press a key": [
     "web/src/app/shortcuts/Spotlight.tsx"
+  ],
+  "Press and hold the grip (touch)": [
+    "web/src/lib/shortcuts.ts"
   ],
   "Press {key}": [
     "web/src/ui/patterns/EmptyState.tsx"
@@ -17807,6 +17852,9 @@
   "Shift+Enter: add to {slot}": [
     "web/src/app/calendar/CalendarStatus.tsx"
   ],
+  "Shift|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Short": [
     "web/src/app/focus/FocusSettings.tsx"
   ],
@@ -18585,6 +18633,9 @@
   "Space starts and pauses, Enter completes, {b} takes a break, {n} is the next task, Esc goes back.": [
     "web/src/app/focus/FocusView.tsx"
   ],
+  "Space|key": [
+    "web/src/lib/keyNames.ts"
+  ],
   "Speak a task instead of typing it, on this device.": [
     "web/src/lib/settingsCopy.ts"
   ],
@@ -19125,6 +19176,9 @@
   ],
   "Swatches": [
     "web/src/ui/ColourField.tsx"
+  ],
+  "Swipe a task (touch)": [
+    "web/src/lib/shortcuts.ts"
   ],
   "Swipe right to complete, left to schedule. Also in a task's menu.": [
     "web/src/app/task-list/RowSwipe.tsx"
@@ -23320,7 +23374,7 @@
   "Vim keybindings (this device)": [
     "web/src/app/PreferencesPanels.tsx"
   ],
-  "Vim keybindings are on for this device (turn them off in Settings → General → Keyboard). The mode, NORMAL, INSERT or COMMAND, is shown at the bottom; a focused text field is Insert mode. All the usual shortcuts still work in Normal mode.": [
+  "Vim keybindings are on for this device (turn them off in Settings → Tasks → Keyboard). The mode, NORMAL, INSERT or COMMAND, is shown at the bottom; a focused text field is Insert mode. All the usual shortcuts still work in Normal mode.": [
     "web/src/app/vim/help.ts"
   ],
   "Vim mode": [

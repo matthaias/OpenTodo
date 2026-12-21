@@ -11,6 +11,7 @@ import { shortcutLabel } from './shortcuts/Spotlight'
 import { navigate } from './router'
 import { t } from '../lib/i18n'
 import { priorityKeysText } from '../lib/priority'
+import { keyNames } from '../lib/keyNames'
 
 /** An extra block of the sheet that is not made of keys (the Vim command line). */
 export interface HelpSection {
@@ -105,10 +106,10 @@ export function distinctLabels(rows: SheetRow[]): SheetRow[] {
   })
 }
 
-/** The sheet's row for a registry entry, in the interface language. */
+/** The sheet's row for a registry entry, in the interface language; a note's keys are words ("Swipe a task (touch)"), translated too. */
 export function sheetRow(s: Shortcut): SheetRow {
   const description = t(s.description) + priorityKeysText(s.id)
-  return { keys: s.keys, label: s.label ? shortcutLabel(s) : shortDescription(description), description, when: s.when ? t(s.when) : undefined }
+  return { keys: s.note ? s.keys.map((k) => t(k)) : s.keys, label: s.label ? shortcutLabel(s) : shortDescription(description), description, when: s.when ? t(s.when) : undefined }
 }
 
 // Compact rows (shortcut-spotlight D6): the label on one line on the left, the keys as
@@ -148,7 +149,7 @@ export function ShortcutHelp({ onClose, extraSections = [], context, vim = extra
     const bySection = new Map<ShortcutSection, Shortcut[]>()
     for (const s of listedShortcuts(vim)) bySection.set(s.section, [...(bySection.get(s.section) ?? []), s])
     return orderedSections(context)
-      .map((sec) => ({ ...sec, rows: distinctLabels((bySection.get(sec.id) ?? []).map(sheetRow)).filter((r) => matches(q, r.keys.join(' '), r.label, r.description, r.when ?? '')) }))
+      .map((sec) => ({ ...sec, rows: distinctLabels((bySection.get(sec.id) ?? []).map(sheetRow)).filter((r) => matches(q, r.keys.join(' '), keyNames(r.keys.join(' ')), r.label, r.description, r.when ?? '')) }))
       .filter((g) => g.rows.length > 0)
   }, [context, q, vim])
   const asRow = ([k, d]: [string, string]): SheetRow => ({ keys: [k], label: d, description: d })
@@ -194,7 +195,7 @@ export function ShortcutHelp({ onClose, extraSections = [], context, vim = extra
         </div>
       </div>
       {!vim && (
-        <p className="mt-3 text-meta text-muted" data-vim-hint>{t('Prefer modal editing? Vim keybindings can be enabled in Settings → General → Keyboard.')}</p>
+        <p className="mt-3 text-meta text-muted" data-vim-hint>{t('Prefer modal editing? Vim keybindings can be enabled in Settings → Tasks → Keyboard.')}</p>
       )}
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta">
         <a className="touch-target inline-flex items-center text-muted underline" href="/help/quick-add"

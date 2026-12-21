@@ -53,7 +53,7 @@ export interface Shortcut {
   local?: boolean
   /** Ids this entry deliberately shadows: a sibling in the same scope or an entry in an ancestor scope. */
   overrides?: string[]
-  /** A row of the sheet and the guide that is not a key: a gesture, a typing rule. Never dispatched. */
+  /** A row of the sheet and the guide that is not a key: a gesture, a typing rule. Never dispatched. Keys with a space are words, translated in the sheet. */
   note?: boolean
   /** Dispatched but not listed (the per-scope Escape chain; one row says "Esc"). */
   hidden?: boolean

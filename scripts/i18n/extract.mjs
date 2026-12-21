@@ -34,13 +34,26 @@ export function messagesIn(file, text) {
   return out
 }
 
-/** The shortcut registry's English texts: descriptions, short labels, section titles, states and the quick-add rows. */
+/**
+ * The shortcut registry's English texts: descriptions, short labels, section titles,
+ * states, the quick-add rows, and the words a note row shows where keys go (a gesture
+ * or a typing rule, "Swipe a task (touch)"); a note's bare keys such as `3j` have no
+ * space and are no message.
+ */
 export function shortcutMessages(file, text) {
   const sf = parse(file, text)
   const out = []
   const visit = (n) => {
     if (ts.isPropertyAssignment(n) && ['description', 'title', 'when', 'label'].includes(n.name.getText(sf)) && ts.isStringLiteral(n.initializer)) {
       out.push({ id: n.initializer.text, file, line: sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 })
+    }
+    if (ts.isObjectLiteralExpression(n) && n.properties.some((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === 'note' && p.initializer.kind === ts.SyntaxKind.TrueKeyword)) {
+      const keys = n.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === 'keys')
+      if (keys && ts.isArrayLiteralExpression(keys.initializer)) {
+        for (const k of keys.initializer.elements) {
+          if (ts.isStringLiteralLike(k) && /\s/.test(k.text)) out.push({ id: k.text, file, line: sf.getLineAndCharacterOfPosition(k.getStart(sf)).line + 1 })
+        }
+      }
     }
     if (ts.isVariableDeclaration(n) && n.name.getText(sf) === 'QUICK_ADD_SYNTAX' && n.initializer && ts.isArrayLiteralExpression(n.initializer)) {
       for (const row of n.initializer.elements) {

@@ -1,7 +1,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+import { applyCatalog, loadLanguage } from '../lib/i18n/catalog'
 import { ShortcutHelp } from './ShortcutHelp'
 import { VIM_HELP } from './vim/help'
+
+afterEach(() => applyCatalog('en', 'en', {}))
 
 describe('ShortcutHelp', () => {
   it('help lists Vim section only when enabled', () => {
@@ -15,9 +18,21 @@ describe('ShortcutHelp', () => {
     expect(off).not.toContain('Vim keybindings</h3>')
     expect(off).not.toContain('>Delete task<')
     expect(off).toContain('data-vim-hint')
-    expect(off).toContain('Vim keybindings can be enabled in Settings')
+    expect(off).toContain('Vim keybindings can be enabled in Settings → Tasks → Keyboard.')
     // The default list is unchanged.
     expect(off).toContain('Toggle this cheat sheet')
+  })
+
+  it('speaks German: gestures, typing rules and key names in the language, the real Settings path', async () => {
+    await loadLanguage('de')
+    const html = renderToStaticMarkup(<ShortcutHelp onClose={() => undefined} />)
+    for (const k of ['Über eine Aufgabe wischen (Touch)', 'Griff gedrückt halten (Touch)', 'Mir zugewiesen, Erledigt, Filter', '(erstes Zeichen in der Befehlsleiste)', '(in den Notizen getippt)']) expect(html).toContain(k)
+    for (const k of ['>Umschalt+A<', '>Strg+K<', '>Entf<', '>Leertaste<', '>Rücktaste<']) expect(html).toContain(k)
+    expect(html).toContain('Einstellungen → Aufgaben → Tastatur')
+    for (const k of ['Swipe a task', 'Press and hold', '(touch)', '>Shift+A<', '>Ctrl+K<', '>Space<', '→ Allgemein →']) expect(html).not.toContain(k)
+    const vim = renderToStaticMarkup(<ShortcutHelp onClose={() => undefined} vim extraSections={[VIM_HELP]} />)
+    expect(vim).toContain('>Umschalt+G<')
+    expect(vim).toContain('Einstellungen → Aufgaben → Tastatur')
   })
 
   it('scrolls the overlay and keeps a close button at the top on small screens', () => {

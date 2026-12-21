@@ -37,6 +37,16 @@ test('the shortcut registry contributes descriptions, titles, states and quick-a
   assert.deepEqual(ids(shortcutMessages('shortcuts.ts', src)).sort(), ['Go to a view', 'Project, label', 'Quick add a task', 'board'])
 })
 
+test('a note row contributes the words in its keys, not its bare keys or the keys of other rows', () => {
+  const src = `
+    export const SHORTCUTS = [
+      { id: 'note.swipe', keys: ['Swipe a task (touch)'], description: 'Right completes', section: 'tasks', note: true },
+      { id: 'vim.count', keys: ['3j', '5k'], description: 'Count', section: 'vim', note: true },
+      { id: 'list.tick', keys: ['x', 'Space'], description: 'Tick', section: 'tasks' },
+    ]`
+  assert.deepEqual(ids(shortcutMessages('shortcuts.ts', src)).sort(), ['Count', 'Right completes', 'Swipe a task (touch)', 'Tick'])
+})
+
 test('the service worker contributes its English texts only', () => {
   const src = "const OWN_TEXT = { en: { snooze: 'Snooze 10 min' }, de: { snooze: '10 Min. später' } }"
   assert.deepEqual(ids(workerMessages('push-sw.js', src)), ['Snooze 10 min'])

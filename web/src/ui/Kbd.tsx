@@ -1,15 +1,17 @@
 // Keycaps (keyboard-shortcuts, design-system "Keyboard hints on touch devices"): the
 // one place a key badge is drawn. `Kbd` is one key or chord, `KeySequence` a shortcut
 // as a tooltip and the palette spell it ("G then T"), `Keys` the keys of a registry
-// entry as the cheat sheet lists them (alternatives, sequences, gestures as text).
+// entry as the cheat sheet lists them (alternatives, sequences, gestures as text, which
+// the sheet passes in already translated).
 import type { HTMLAttributes, ReactNode } from 'react'
 import { inlineArrows } from '../lib/direction'
 import { t } from '../lib/i18n'
+import { keyNames } from '../lib/keyNames'
 import { parseKeys } from '../lib/shortcuts'
 import { useShortcutHints } from '../lib/shortcutHints'
 
 export interface KbdProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
-  /** The key or chord as text; ← and → follow the reading direction. */
+  /** The key or chord as text; ← and → follow the reading direction, key names the interface language ("Shift" is "Umschalt" in German). */
   k?: string
   /** Drawn instead of `k`, for a key shown as an icon (with its name as sr-only text). */
   children?: ReactNode
@@ -29,7 +31,7 @@ export interface KbdProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> 
 
 export function Kbd({ k = '', children, only = false, hint = false, className, ...rest }: KbdProps) {
   const hints = useShortcutHints()
-  const content = children ?? inlineArrows(k)
+  const content = children ?? inlineArrows(keyNames(k))
   if (hint && !hints) return only ? null : <span className={className || undefined} {...rest}>{content}</span>
   // A key inside a sentence stays on a touch device, or the sentence would break; a
   // line that is only about keys carries `data-kbd-hint` and goes as a whole.
